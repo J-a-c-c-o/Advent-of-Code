@@ -2,6 +2,8 @@ package nl.jtepoel.AOC.utils;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class FrequencySet<A> extends HashMap<A, Integer> {
 
@@ -109,6 +111,18 @@ public class FrequencySet<A> extends HashMap<A, Integer> {
     }
 
     /**
+     * Returns the objects with the frequency num in the FrequencySet.
+     * @param num the frequency number.
+     * @return the objects with the frequency num in the FrequencySet.
+     */
+    public List<A> getNumbers(int num) {
+        return super.entrySet().stream()
+                .filter(e -> e.getValue() == num)
+                .map(Map.Entry::getKey)
+                .toList();
+    }
+
+    /**
      * Returns the object with the highest frequency in the FrequencySet.
      * @return the object with the highest frequency in the FrequencySet.
      */
@@ -122,5 +136,16 @@ public class FrequencySet<A> extends HashMap<A, Integer> {
      */
     public A getSmallest() {
         return super.entrySet().stream().min((e1, e2) -> e1.getValue() > e2.getValue() ? 1 : -1).get().getKey();
+    }
+
+    /**
+     * Returns the ranked list from highest to lowest in the FrequencySet.
+     * @return the ranked list from highest to lowest in the FrequencySet.
+     */
+    public List<A> getRanking() {
+        return super.entrySet().stream()
+                .sorted(Map.Entry.<A, Integer>comparingByValue().reversed())
+                .map(Map.Entry::getKey)
+                .toList();
     }
 }
