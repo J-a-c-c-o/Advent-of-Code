@@ -16,10 +16,10 @@ Advent of Code is an annual programming event in December, where participants so
 ---
 
 ## 📈 Progress 2026
-| Mon   | Tue        | Wed   | Thu    | Fri    | Sat    | Sun   |
-|-------|------------|-------|--------|--------|--------|-------|
-|       | Day 1 ⭐⭐ | Day 2 | Day 3  | Day 4  | Day 5  | Day 6 |
-| Day 7 | Day 8      | Day 9 | Day 10 | Day 11 | Day 12 |       |
+| Mon   | Tue        | Wed        | Thu    | Fri    | Sat    | Sun   |
+|-------|------------|------------|--------|--------|--------|-------|
+|       | Day 1 ⭐⭐ | Day 2 ⭐⭐ | Day 3  | Day 4  | Day 5  | Day 6 |
+| Day 7 | Day 8      | Day 9      | Day 10 | Day 11 | Day 12 |       |
 
 
 ---
@@ -124,7 +124,7 @@ Advent of Code is an annual programming event in December, where participants so
 | 2025 | 11  | Reactor                            | ⭐⭐⭐       |
 | 2025 | 12  | Christmas Tree Farm                | ⭐⭐⭐       |
 | 2026 | 1   | Dusty Shed                         | ⭐           |
-
+| 2026 | 2   | Fulminating Farmland               | ⭐⭐         |
 ---
 
 
