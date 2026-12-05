@@ -23,7 +23,7 @@ public class Main {
 
     public void run() {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Advent of Code 2023");
+        System.out.println("Advent of Code");
         System.out.println("Do you want to run, create or continue a day? (run/create/continue)");
         String input = scanner.nextLine();
         switch (input) {

@@ -29,7 +29,7 @@ public class Permutation {
      * @return list of permutations
      * @param <E> type of the list
      */
-    private static <E> List<List<E>> generatePermutations(List<E> list, int n) {
+    static <E> List<List<E>> generatePermutations(List<E> list, int n) {
         List<List<E>> result = new ArrayList<>();
         if (n == 1) {
             result.add(new ArrayList<>(list));
@@ -47,6 +47,31 @@ public class Permutation {
         }
 
         return result;
+    }
+
+    /**
+     * Generate all permutations with repetition (k-tuples) of a given length.
+     * @param list list of available elements
+     * @param length length of each generated combination
+     * @return list of combinations with repetition
+     * @param <E> type of the elements
+     */
+    public static <E> List<List<E>> generatePermutationsWithRepetition(List<E> list, int length) {
+        List<List<E>> result = new ArrayList<>();
+        generateWithRepetitionHelper(list, length, new ArrayList<>(), result);
+        return result;
+    }
+
+    private static <E> void generateWithRepetitionHelper(List<E> list, int length, List<E> current, List<List<E>> result) {
+        if (current.size() == length) {
+            result.add(new ArrayList<>(current));
+            return;
+        }
+        for (E item : list) {
+            current.add(item);
+            generateWithRepetitionHelper(list, length, current, result);
+            current.removeLast();
+        }
     }
 
     /**
