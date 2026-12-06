@@ -212,12 +212,13 @@ public class Graph {
 
     /**
      * algorithm BronKerbosch3(G) is.
-     *     P = V(G)
-     *     R = X = empty
-     *     for each vertex v in a degeneracy ordering of G do
-     *         BronKerbosch2({v}, P ⋂ N(v), X ⋂ N(v))
-     *         P := P \ {v}
-     *         X := X ⋃ {v}
+     * P = V(G)
+     * R = X = empty
+     * for each vertex v in a degeneracy ordering of G do
+     * BronKerbosch2({v}, P ⋂ N(v), X ⋂ N(v))
+     * P := P \ {v}
+     * X := X ⋃ {v}
+     *
      * @return the biggest clique
      */
     public List<Node> bronKerbosch() {
@@ -248,15 +249,15 @@ public class Graph {
     }
 
 
-
     /**
      * algorithm BronKerbosch1(R, P, X) is.
-     *     if P and X are both empty then
-     *         report R as a maximal clique
-     *     for each vertex v in P do
-     *         BronKerbosch1(R ⋃ {v}, P ⋂ N(v), X ⋂ N(v))
-     *         P := P \ {v}
-     *         X := X ⋃ {v}
+     * if P and X are both empty then
+     * report R as a maximal clique
+     * for each vertex v in P do
+     * BronKerbosch1(R ⋃ {v}, P ⋂ N(v), X ⋂ N(v))
+     * P := P \ {v}
+     * X := X ⋃ {v}
+     *
      * @param R is the set of vertices in the current clique
      * @param P is the set of vertices that can be added to the current clique
      * @param X is the set of vertices that cannot be added to the current clique
@@ -291,14 +292,13 @@ public class Graph {
 
     /**
      * algorithm BronKerbosch2(R, P, X) is.
-     *     if P and X are both empty then
-     *         report R as a maximal clique
-     *     choose a pivot vertex u in P ⋃ X
-     *     for each vertex v in P \ N(u) do
-     *         BronKerbosch2(R ⋃ {v}, P ⋂ N(v), X ⋂ N(v))
-     *         P := P \ {v}
-     *         X := X ⋃ {v}
-     *
+     * if P and X are both empty then
+     * report R as a maximal clique
+     * choose a pivot vertex u in P ⋃ X
+     * for each vertex v in P \ N(u) do
+     * BronKerbosch2(R ⋃ {v}, P ⋂ N(v), X ⋂ N(v))
+     * P := P \ {v}
+     * X := X ⋃ {v}
      *
      * @param R is the set of vertices in the current clique
      * @param P is the set of vertices that can be added to the current clique
@@ -420,6 +420,51 @@ public class Graph {
         return new ArrayList<>(); // No path found to the end node
     }
 
+
+    public int diameter() {
+        int diameter = 0;
+
+        for (Node node : nodes) {
+            Map<Node, Integer> distances = getDistances(node);
+
+            for (int distance : distances.values()) {
+                if (distance == Integer.MAX_VALUE) {
+                    return Integer.MAX_VALUE;
+                }
+
+                diameter = Math.max(diameter, distance);
+            }
+        }
+
+        return diameter;
+    }
+
+    public Map<Node, Integer> getDistances(Node start) {
+        Map<Node, Integer> distances = new HashMap<>();
+        Queue<Node> queue = new ArrayDeque<>();
+
+        for (Node node : nodes) {
+            distances.put(node, Integer.MAX_VALUE);
+        }
+
+        distances.put(start, 0);
+        queue.add(start);
+
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+
+            for (Node neighbor : current.getConnected()) {
+                if (distances.get(neighbor) == Integer.MAX_VALUE) {
+                    distances.put(neighbor, distances.get(current) + 1);
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        return distances;
+    }
+
+
     private int size() {
         return nodes.size();
     }
@@ -530,6 +575,214 @@ public class Graph {
     }
 
 
+    public record Coordinate(int x, int y) {
+        public int distance(Coordinate other) {
+            return Math.abs(x - other.x) + Math.abs(y - other.y);
+        }
+    }
+
+    public Map<Node, Coordinate> getCoordinates(
+            Node one, int x1, int y1,
+            Node two, int x2, int y2,
+            Node three, int x3, int y3
+    ) {
+
+        Map<Node, Integer> d1 = getDistances(one);
+        Map<Node, Integer> d2 = getDistances(two);
+        Map<Node, Integer> d3 = getDistances(three);
+
+        Map<Node, Set<Coordinate>> candidates = new HashMap<>();
+
+        for (Node node : nodes) {
+            int a = d1.get(node);
+            int b = d2.get(node);
+            int c = d3.get(node);
+
+            Set<Coordinate> possible = new HashSet<>();
+
+            for (int x = x1 - a; x <= x1 + a; x++) {
+                for (int y = y1 - a; y <= y1 + a; y++) {
+                    Coordinate coordinate = new Coordinate(x, y);
+
+                    if (coordinate.distance(new Coordinate(x1, y1)) == a &&
+                            coordinate.distance(new Coordinate(x2, y2)) == b &&
+                            coordinate.distance(new Coordinate(x3, y3)) == c) {
+                        possible.add(coordinate);
+                    }
+                }
+            }
+
+            candidates.put(node, possible);
+        }
+
+        Map<Node, Coordinate> solution = solveCoordinates(candidates);
+
+        if (solution == null) {
+            throw new IllegalStateException("Could not reconstruct grid");
+        }
+
+        return solution;
+    }
+
+    private Map<Node, Coordinate> solveCoordinates(
+            Map<Node, Set<Coordinate>> candidates) {
+
+        if (!propagateCoordinates(candidates)) {
+            return null;
+        }
+
+        Node chosen = null;
+        int smallest = Integer.MAX_VALUE;
+
+        for (Node node : nodes) {
+            int size = candidates.get(node).size();
+
+            if (size > 1 && size < smallest) {
+                smallest = size;
+                chosen = node;
+            }
+        }
+
+        if (chosen == null) {
+            Map<Node, Coordinate> result = new HashMap<>();
+
+            for (Node node : nodes) {
+                result.put(node, candidates.get(node).iterator().next());
+            }
+
+            return result;
+        }
+
+        for (Coordinate coordinate : candidates.get(chosen)) {
+            Map<Node, Set<Coordinate>> next = new HashMap<>();
+
+            for (Node node : nodes) {
+                next.put(node, new HashSet<>(candidates.get(node)));
+            }
+
+            next.put(chosen, new HashSet<>(Set.of(coordinate)));
+
+            Map<Node, Coordinate> result = solveCoordinates(next);
+
+            if (result != null) {
+                return result;
+            }
+        }
+
+        return null;
+    }
+
+    private boolean propagateCoordinates(
+            Map<Node, Set<Coordinate>> candidates) {
+
+        boolean changed;
+
+        do {
+            changed = false;
+
+            List<Node> fixed = new ArrayList<>();
+
+            for (Node node : nodes) {
+                if (candidates.get(node).isEmpty()) {
+                    return false;
+                }
+
+                if (candidates.get(node).size() == 1) {
+                    fixed.add(node);
+                }
+            }
+
+            for (int i = 0; i < fixed.size(); i++) {
+                Node a = fixed.get(i);
+                Coordinate ca = candidates.get(a).iterator().next();
+
+                for (int j = i + 1; j < fixed.size(); j++) {
+                    Node b = fixed.get(j);
+                    Coordinate cb = candidates.get(b).iterator().next();
+
+                    if (ca.equals(cb)) {
+                        return false;
+                    }
+
+                    if (ca.distance(cb) == 1 &&
+                            !a.getConnected().contains(b)) {
+                        return false;
+                    }
+                }
+            }
+
+            for (Node node : nodes) {
+                if (candidates.get(node).size() == 1) {
+                    continue;
+                }
+
+                Set<Coordinate> domain = candidates.get(node);
+
+                boolean removed = domain.removeIf(coordinate -> {
+                    for (Node other : fixed) {
+                        if (other.equals(node)) {
+                            continue;
+                        }
+
+                        Coordinate fixedCoordinate =
+                                candidates.get(other).iterator().next();
+
+                        int distance = coordinate.distance(fixedCoordinate);
+
+                        if (distance == 0) {
+                            return true;
+                        }
+
+                        if (distance == 1 &&
+                                !node.getConnected().contains(other)) {
+                            return true;
+                        }
+
+                        if (node.getConnected().contains(other) &&
+                                distance != 1) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                });
+
+                if (removed) {
+                    changed = true;
+                }
+
+                if (domain.isEmpty()) {
+                    return false;
+                }
+            }
+
+            for (Node node : nodes) {
+                for (Node neighbor : node.getConnected()) {
+                    Set<Coordinate> a = candidates.get(node);
+                    Set<Coordinate> b = candidates.get(neighbor);
+
+                    boolean removedA = a.removeIf(ca ->
+                            b.stream().noneMatch(cb -> ca.distance(cb) == 1)
+                    );
+
+                    boolean removedB = b.removeIf(cb ->
+                            a.stream().noneMatch(ca -> ca.distance(cb) == 1)
+                    );
+
+                    if (removedA || removedB) {
+                        changed = true;
+                    }
+
+                    if (a.isEmpty() || b.isEmpty()) {
+                        return false;
+                    }
+                }
+            }
+
+        } while (changed);
+
+        return true;
+    }
 
 
     @Override
