@@ -1,7 +1,7 @@
 # Advent of Code 🎄
 
 ![Language](https://img.shields.io/badge/Language-Java-orange?style=flat-square)
-![Days Completed](https://img.shields.io/badge/Days%20Completed-97-blue?style=flat-square)
+![Days Completed](https://img.shields.io/badge/Days%20Completed-98-blue?style=flat-square)
 
 Welcome to my solutions for the [Advent of Code](https://adventofcode.com/) challenges! This repository contains my Java solutions for the puzzles, along with utility classes to streamline the process of solving the challenges.
 
@@ -19,7 +19,7 @@ Advent of Code is an annual programming event in December, where participants so
 | Mon        | Tue        | Wed        | Thu        | Fri        | Sat        | Sun        |
 |------------|------------|------------|------------|------------|------------|------------|
 |            | Day 1 ⭐⭐ | Day 2 ⭐⭐ | Day 3 ⭐⭐ | Day 4 ⭐⭐ | Day 5 ⭐⭐ | Day 6 ⭐⭐ |
-| Day 7 ⭐⭐ | Day 8      | Day 9      | Day 10     | Day 11     | Day 12     |            |
+| Day 7 ⭐⭐ | Day 8 ⭐⭐ | Day 9      | Day 10     | Day 11     | Day 12     |            |
 
 
 ---
@@ -131,6 +131,7 @@ Advent of Code is an annual programming event in December, where participants so
 | 2026 | 5   | Rhythmic Factory                   | ⭐⭐⭐       |
 | 2026 | 6   | Obscured Airfield                  | ⭐⭐⭐⭐⭐   |
 | 2026 | 7   | Lava Flows                         | ⭐⭐⭐⭐     |
+| 2026 | 8   | Word Pass                          | ⭐⭐⭐⭐⭐   |
 ---
 
 
