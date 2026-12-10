@@ -235,6 +235,16 @@ public class Grid<A> {
         return null;
     }
 
+    public List<Point> find_all(A value) {
+        List<Point> points = new ArrayList<>();
+        for (Point point : grid.keySet()) {
+            if (get(point) != null && get(point).equals(value)) {
+                points.add(point);
+            }
+        }
+        return points;
+    }
+
     public List<List<A>> columns() {
         List<List<A>> columns = new ArrayList<>();
         for (int i = getMinX(); i <= getMaxX(); i++) {
@@ -261,6 +271,39 @@ public class Grid<A> {
 
     public List<Point> getPoints() {
         return new ArrayList<>(grid.keySet());
+    }
+
+    public Map<Point, Integer> dijkstra(Point start) {
+        Map<Point, Integer> distances = new HashMap<>();
+        PriorityQueue<Point> queue = new PriorityQueue<>(
+                Comparator.comparingInt(distances::get)
+        );
+
+        distances.put(start, 0);
+        queue.add(start);
+
+        while (!queue.isEmpty()) {
+            Point current = queue.poll();
+            int distance = distances.get(current);
+
+            for (Point neighbour : getNeighbours(current, DIRECTIONS)) {
+                if (get(neighbour) == null) {
+                    continue;
+                }
+
+                int newDistance = distance + 1;
+
+                if (!distances.containsKey(neighbour) ||
+                        newDistance < distances.get(neighbour)) {
+
+                    distances.put(neighbour, newDistance);
+                    queue.remove(neighbour);
+                    queue.add(neighbour);
+                }
+            }
+        }
+
+        return distances;
     }
 
     public void floadFill(Point point, A value) {
