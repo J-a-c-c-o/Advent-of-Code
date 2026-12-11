@@ -134,7 +134,7 @@ Advent of Code is an annual programming event in December, where participants so
 | 2026 | 8   | Word Pass                          | ⭐⭐⭐⭐⭐     |
 | 2026 | 9   | Peaceful Parlor                    | ⭐⭐⭐⭐⭐⭐   |
 | 2026 | 10  | Icy Expanse                        | ⭐⭐⭐⭐       |
-| 2026 | 11  | Peaceful Parlor                    | ⭐⭐⭐⭐⭐⭐⭐ |
+| 2026 | 11  | Sprawling Warehouse                | ⭐⭐⭐⭐⭐⭐⭐ |
 ---
 
 
